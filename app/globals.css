@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* grounds */
+  --porcelain: #F6F7F9;
+  --white: #FFFFFF;
+  --ink: #0F1B2D;
+  --slate: #5B6678;
+  --hairline: #E2E6EC;
+
+  /* accent — one per screen region */
+  --harbor: #2D55C8;
+  --harbor-700: #2244A6;
+
+  /* soft support — tint bands and illustrations only */
+  --mist: #E3EAF6;
+  --sage: #DCEBE4;
+  --sage-ink: #2F6B55;
+  --lilac: #ECE8F7;
+
+  /* material — appears in photography, never in UI chrome */
+  --kraft: #C9A57E;
+
+  --danger: #B3261E;
+
+  /* mark dot defaults to page background */
+  --spark-dot: var(--porcelain);
+
+  /* shadcn semantic tokens mapped to Surpixy palette */
+  --background: var(--porcelain);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --popover: var(--white);
+  --popover-foreground: var(--ink);
+  --primary: var(--harbor);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--white);
+  --secondary-foreground: var(--ink);
+  --muted: var(--mist);
+  --muted-foreground: var(--slate);
+  --accent: var(--mist);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--harbor);
+  --radius: 10px;
+}
+
+[data-theme="dark"] {
+  --porcelain: #0B1422;
+  --white: #121D2F;
+  --ink: #EEF2F8;
+  --slate: #9AA6B8;
+  --hairline: #22304A;
+  --harbor: #7C9BF2;
+  --harbor-700: #9BB3F5;
+  --mist: #16233A;
+  --sage: #15302A;
+  --sage-ink: #9FD3BD;
+  --lilac: #1F1D36;
+  --primary-foreground: #0B1422;
+}
+
+@theme inline {
+  /* Surpixy brand colors */
+  --color-porcelain: var(--porcelain);
+  --color-white: var(--white);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-hairline: var(--hairline);
+  --color-harbor: var(--harbor);
+  --color-harbor-700: var(--harbor-700);
+  --color-mist: var(--mist);
+  --color-sage: var(--sage);
+  --color-sage-ink: var(--sage-ink);
+  --color-lilac: var(--lilac);
+  --color-kraft: var(--kraft);
+  --color-danger: var(--danger);
+
+  /* shadcn semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* typography */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --text-display: clamp(44px, 6vw, 80px);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 600;
+
+  --text-h1: clamp(34px, 4vw, 52px);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 600;
+
+  --text-h2: clamp(26px, 3vw, 36px);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 20px;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+
+  --text-lead: 19px;
+  --text-lead--line-height: 1.55;
+  --text-lead--font-weight: 400;
+
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: 400;
+
+  --text-label: 13px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.01em;
+  --text-label--font-weight: 500;
+
+  /* radii */
+  --radius-input: 10px;
+  --radius-card: 16px;
+  --radius-media: 24px;
+  --radius-pill: 999px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* layout */
+  --container-site: 1280px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--harbor);
+    outline-offset: 2px;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    background-color: var(--porcelain);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
