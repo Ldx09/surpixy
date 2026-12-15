@@ -42,11 +42,12 @@ The one scroll moment, built from the Scrolltide AI Studio NAÏADE pattern
   (desktop) or above (mobile): **"Open more than you paid for."** Sub:
   "Mystery boxes with at least 85% of their price in real retail value.
   The receipt inside proves it." Primary button: "Choose your box".
-- Scrolling: the lid lifts, tissue parts, and the camera moves in to three
-  items one by one. As each holds, a small white card lands beside it with
-  the item name and its retail price.
-- End of the film: the full box from above, contents laid out, and a card:
-  "Paid $59 · Inside $67.40". Then the stage releases and the page scrolls on.
+- Scrolling: the lid lifts, light spills out, the tissue opens and the
+  camera eases into the glow.
+- The film cross-fades into three real product photos, one per scroll
+  step, each with a small white card: item name and retail price.
+- Last step: "Paid $59 · Inside $67.40" over the three items together,
+  marked "Example box". Then the stage releases and the page scrolls on.
 - Phone: a portrait cut of the same film, about 120 frames instead of
   ~240, under 6 MB total.
 
@@ -107,33 +108,46 @@ email, "Surpixy LLC". No social icons until the accounts have posts.
 
 ## The film: how the media gets made
 
-The homepage depends on one short piece of footage. In order of preference:
+The film is made without a camera. It shows **the box, not the products**:
+the products in it would otherwise be invented, and the receipt cards
+promise real retail prices.
 
-**A. Filmed (best, $0).** Real footage beats any render.
+**What the film shows (about 10 seconds, ~240 frames landscape, ~120 portrait)**
 
-- Phone in 4K at 60fps, locked on a tripod or a stack of books, about 45
-  degrees above the box.
-- Big window light from one side, a white foam board on the other side to
-  soften shadows. No overhead lights, no flash.
-- Surface: a plain light grey or white board.
-- One slow take, about 12 seconds: lid lifts, tissue opens, then the camera
-  stays still while a hand lifts three items one at a time and sets them
-  down. Shoot it 5 times and pick the cleanest.
-- Then a portrait version of the same take for phones.
-- The footage is cut into frames with ffmpeg; Antigravity handles that.
+1. A closed kraft mailer with the Surpixy label, on a pale surface, soft
+   window light from the left, shallow depth of field.
+2. The lid lifts slowly. Soft light spills out of the box.
+3. Tissue paper folds open.
+4. The camera eases down toward the opening and the frame fills with
+   warm light.
+5. The film ends there. The page then cross-fades into real product photos,
+   each with its price card, and the "Paid $59 · Inside $67.40" summary.
 
-**B. Rendered (fallback, $0).** If filming isn't possible before Jan 18,
-the same shot is rendered in Blender from a kraft-box model and free,
-commercially licensed props (Poly Haven, CC0). It looks good, but less
-real than A.
+**How it gets made: Blender, scripted ($0)**
 
-**Until either exists**: the hero shows the headline and a single still
-photo, with the film slot built and waiting. The page must never ship
-with the Scrolltide demo frames or any stand-in media.
+- Antigravity writes a Python script that builds the whole scene in Blender:
+  the kraft box with a procedural cardboard texture, the label from
+  `public/brand/label.svg`, the tissue, the lighting, and the camera path.
+- It renders on your computer with Cycles, both cuts, and exports WebP
+  frames into `public/film/landscape/` and `public/film/portrait/`.
+- Because it's a script, the film can be re-rendered any time: a new label,
+  a different box size, a holiday version.
+- Task brief: `docs/tasks/010-hero-film.md`.
 
----
+**AI video (backup only)**: Veo in Google's AI tools can make a box-opening
+clip from a text prompt. Use it only if the Blender render isn't good enough,
+and only for the box and the light, never for products. Clips can't be
+re-rendered exactly, so frame timing is harder to control.
 
-## Product photography list (for launch)
+**Products are never rendered or AI-generated.** They come from real photos:
+your own phone photos, or the supplier's product images where the supplier's
+terms allow retailers to use them (Faire generally does).
+
+**Until the film exists**: the hero shows the headline and one still render
+of the closed box, with the film slot built and waiting. Never ship the
+Scrolltide demo frames.
+
+## Product images for launch
 
 - Closed box with label, front and 45 degrees
 - Open box, contents visible, from above
@@ -142,5 +156,6 @@ with the Scrolltide demo frames or any stand-in media.
 - A printed value receipt on the tissue
 - Hands holding an item (for How it works)
 
-All on the same light surface and window light as the film, so the site
-looks like one shoot.
+Box shots come from the same Blender scene as the film, so everything
+matches. Item shots: phone photos on a plain light surface near a window,
+or supplier images.
