@@ -4,8 +4,8 @@
 -- Run order matters: extensions -> enums -> tables -> indexes -> RLS
 -- ============================================================
 
-create extension if not exists "pgcrypto";
-create extension if not exists "citext";
+create extension if not exists "pgcrypto" with schema extensions;
+create extension if not exists "extensions.citext" with schema extensions;
 
 -- ============================================================
 -- ENUMS
@@ -28,7 +28,7 @@ create type discount_kind   as enum ('percent', 'fixed');
 
 create table profiles (
   id                  uuid primary key references auth.users(id) on delete cascade,
-  email               citext not null unique,
+  email               extensions.citext not null unique,
   full_name           text,
   phone               text,
   stripe_customer_id  text unique,
@@ -100,7 +100,7 @@ create index on quiz_options (question_id);
 create table quiz_responses (
   id             uuid primary key default gen_random_uuid(),
   profile_id     uuid references profiles(id) on delete set null,
-  session_token  text not null unique default encode(gen_random_bytes(16), 'hex'),
+  session_token  text not null unique default encode(extensions.gen_random_bytes(16), 'hex'),
   completed_at   timestamptz,
   -- derived tag weights, e.g. {"gaming": 3, "age_13_17": 1, "avoid_food": 1}
   derived_tags   jsonb not null default '{}'::jsonb,
@@ -255,7 +255,7 @@ create table orders (
   id                  uuid primary key default gen_random_uuid(),
   order_number        text not null unique default 'SURP-' || lpad(nextval('order_number_seq')::text, 5, '0'),
   profile_id          uuid references profiles(id) on delete set null,
-  email               citext not null,
+  email               extensions.citext not null,
   status              order_status not null default 'pending',
 
   subtotal_cents      int not null default 0,
@@ -363,7 +363,7 @@ create table value_receipts (
   box_id              uuid not null unique references boxes(id) on delete cascade,
   order_id            uuid not null references orders(id) on delete cascade,
   -- shareable public URL: /receipt/{public_token}. No auth required.
-  public_token        text not null unique default encode(gen_random_bytes(12), 'hex'),
+  public_token        text not null unique default encode(extensions.gen_random_bytes(12), 'hex'),
   total_retail_cents  int not null,
   price_paid_cents    int not null,
   value_ratio         numeric(6,4) not null,
@@ -402,7 +402,7 @@ create index on shipments (tracking_number);
 
 create table discount_codes (
   id          uuid primary key default gen_random_uuid(),
-  code        citext not null unique,
+  code        extensions.citext not null unique,
   kind        discount_kind not null,
   value       int not null check (value > 0),  -- percent (1-100) or cents
   min_subtotal_cents int not null default 0,
@@ -415,7 +415,7 @@ create table discount_codes (
 
 create table email_subscribers (
   id          uuid primary key default gen_random_uuid(),
-  email       citext not null unique,
+  email       extensions.citext not null unique,
   source      text,            -- 'waitlist' | 'checkout' | 'quiz' | 'footer'
   profile_id  uuid references profiles(id) on delete set null,
   unsubscribed_at timestamptz,
